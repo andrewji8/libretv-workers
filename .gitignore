@@ -1,0 +1,25 @@
+# OpenNext
+.open-next
+
+# wrangler files
+.wrangler
+.dev.vars*
+!.dev.vars.example
+
+# Next.js build output
+.next
+node_modules
+
+# build/test artifacts
+*.log
+*.tsbuildinfo
+
+# local test scratch files
+search-*.json
+tv-raw.txt
+
+# Cloudflare API tokens / secrets (NEVER commit)
+cf-token.txt
+*-token.txt
+.env
+.env.*

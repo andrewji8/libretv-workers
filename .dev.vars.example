@@ -1,0 +1,16 @@
+# 本地开发（wrangler dev）用的环境变量样例。
+# 复制为 .dev.vars 并填入你自己的值。*.dev.vars* 已在 .gitignore 中，绝不会被提交。
+#
+# 线上（deploy）的同名变量：非敏感项写 wrangler.jsonc 的 vars，敏感项用
+#   npx wrangler secret put ADMIN_KEY
+#   npx wrangler secret put PROXY_SECRET
+# 不要把它们写进 .dev.vars 之外的任何会被提交的文件。
+
+# Next.js 环境变量（本地 dev 占位即可）
+NEXTJS_ENV=development
+
+# 管理后台 /api/admin/* 的 Bearer 密钥（必填！随意生成 24+ 位随机字符串）
+ADMIN_KEY=change-me
+
+# 会话/代理签名密钥（建议 32 字节以上随机）
+PROXY_SECRET=change-me

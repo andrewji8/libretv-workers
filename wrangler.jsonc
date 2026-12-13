@@ -1,0 +1,56 @@
+﻿{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	// 单入口：worker-entry.ts 合并 Next.js/OpenNext（fetch）与 cron-sync（scheduled）；
+	// 顶层 triggers.crons 注册定时触发（cron 与 HTTP 同 bundle，日志不隔离）。
+	"main": "worker-entry.ts",
+	"name": "libretv",
+	"compatibility_date": "2026-12-10",
+	"compatibility_flags": [
+		"nodejs_compat",
+		"global_fetch_strictly_public"
+	],
+	"assets": {
+		"directory": ".open-next/assets",
+		"binding": "ASSETS"
+	},
+	"services": [
+		{
+			// Self-reference service binding, the service name must match the worker name
+			"binding": "WORKER_SELF_REFERENCE",
+			"service": "libretv"
+		}
+	],
+	// 非敏感 vars；敏感项 ADMIN_KEY / PROXY_SECRET 用 `wrangler secret put` 管理
+	"vars": {
+		"DATA_DIR": "",
+		"SEARCH_MAX_PAGES": "5",
+		"SEARCH_SOURCE_TIMEOUT_MS": "10000",
+		"REQUEST_TIMEOUT": "8000",
+		"MAX_RETRIES": "1",
+		"60S_API_BASE": "https://60s.crystelf.top",
+		"DRPY_ENABLED": "0",
+		"LIVE_ALLOW_PRIVATE": "0",
+		"DEFAULT_RECOMMEND_SOURCE": "hot-list",
+		"DEFAULT_IMAGE_MODE": "direct"
+	},
+	// D1：site_config / source_presets / visitor_events / source_health / catalog_defs
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "mqtv",
+			"database_id": "971f161a-c1d6-4648-b0a8-181b1cfd73f1"
+		}
+	],
+	// KV：搜索/详情 60s 短缓存、限流计数器（用 id 引用已创建的命名空间）
+	"kv_namespaces": [
+		{
+			"binding": "CACHE",
+			"id": "58a8e7baed324afe9e0f527d5e74b734"
+		}
+	],
+	// Cron Triggers：UTC 21:00（北京次日 05:00）；Worker 内做 4 天锚点槽位判定
+	"triggers": {
+		"crons": ["0 21 * * *"]
+	}
+}
+
