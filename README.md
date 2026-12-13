@@ -8,6 +8,14 @@
 
 > 这是 `mqtv`（Next.js，Node 容器版）面向 Cloudflare Workers 的重构子集。
 > **直播流代理（`/api/live/stream` 长连接）与 drpyS 引擎不在本仓库范围内**，仍由独立的 Node 服务承接（见「明确不迁移」节）。
+## 作者 / About the Author
+
+- **独立开发完成**：**andrewji8** —— 本项目的发起、整体设计、全部代码、Cloudflare 部署与线上排障均由 andrewji8 独立完成。
+- **实现协助**：AI 编程代理 **Agnes**（来自 Agnes AI）在编码、构建、测试、部署与文档撰写过程中提供协助。
+- 后续维护 / 反馈：GitHub Issues & Discussions。
+
+> 你不需要替换名字，但如果你用的是 GitHub 句柄 `andrewji8`，想换成真实署名或团队名，改上面这一行即可。
+
 ## 功能范围（本仓库支持什么）
 
 | 模块 | 说明 | 状态 |
@@ -56,8 +64,8 @@
 
 1. **Node.js ≥ 18**（建议 20+）：`node -v` 查看版本，没有就从 https://nodejs.org 下载 LTS
 2. **一个 Cloudflare 账号**：https://dash.cloudflare.com 注册
-3. **仓库里已经写好的 D1/KV 资源 id**：`wrangler.jsonc` 里的 `database_id` / KV `id` 属于原作者账户（`andrewji8` 的线上实例）。
-   **如果你想用自己的账号部署**，必须重新创建（下面快速开始会讲），否则部署会失败或指向别人的资源
+3. **一套可用的 D1/KV 资源**：本仓库 `wrangler.jsonc` 里的 `database_id` / `id` 已是 `REPLACE_WITH_...` 占位符（不携带任何真实资源）。
+   **你想部署到自己的账号**，需按「快速开始」第 2 步在自己账户下创建 D1/KV 并回填这两个占位符，否则部署会失败
 
 > ⚠ 本仓库**不包含**任何 token/密钥。`wrangler.jsonc` 里的 D1/KV id 只是资源指针；真正的访问凭证（`CLOUDFLARE_API_TOKEN` 或 `wrangler login` 会话、`ADMIN_KEY`、`PROXY_SECRET`）都从未提交到仓库。
 
@@ -263,4 +271,4 @@ D1 迁移会插 `data='{}'` 种子行；早期代码把它当已配置返回，�
 2. **不要把 token 提交进仓库**：`cf-token.txt`、`.env`、`.dev.vars` 已在 `.gitignore`；API token 建议存 `.env` 或改用 `wrangler login` OAuth
 3. **源内容自行把关**：TVBOX 订阅里的源含成人向分类，对外部署建议后台禁用或加访问门槛，避免前台默认聚合带出
 4. **上游源不受你控制**：随时可能 403/跑路，后台自动阶梯停用是常态，定期在后台“源测试”里清一次
-5. **D1/KV 绑定 id 是资源指针，不是凭证**：泄露 id 不等于泄露数据（读写仍需账户鉴权），但写进 `wrangler.jsonc` 会随仓库公开，克隆者照抄会指向原作者资源，部署前务必替换
+5. **D1/KV 绑定 id 是资源指针，不是凭证**：本仓库 `wrangler.jsonc` 里的 `database_id` / `id` 已替换为 `REPLACE_WITH_...` 占位符（不泄露原作者线上资源）。克隆者必须按「快速开始」第 2 步在自己账户下创建并回填，否则 `wrangler deploy` 会因找不到资源而失败

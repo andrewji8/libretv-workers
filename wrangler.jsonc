@@ -38,14 +38,14 @@
 		{
 			"binding": "DB",
 			"database_name": "mqtv",
-			"database_id": "971f161a-c1d6-4648-b0a8-181b1cfd73f1"
+			"database_id": "REPLACE_WITH_YOUR_D1_DATABASE_ID"
 		}
 	],
 	// KV：搜索/详情 60s 短缓存、限流计数器（用 id 引用已创建的命名空间）
 	"kv_namespaces": [
 		{
 			"binding": "CACHE",
-			"id": "58a8e7baed324afe9e0f527d5e74b734"
+			"id": "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
 		}
 	],
 	// Cron Triggers：UTC 21:00（北京次日 05:00）；Worker 内做 4 天锚点槽位判定

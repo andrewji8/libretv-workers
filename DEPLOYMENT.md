@@ -37,10 +37,10 @@ cd mqtv-workers
 npm install            # 依赖（含 @opennextjs/cloudflare、@opennextjs/core、wrangler）
 ```
 
-### 2. 创建 D1 与 KV（本目录已完成，ID 已写进 wrangler.jsonc）
+### 2. 创建 D1 与 KV（克隆后必须在你自己的账户下创建，并回填 wrangler.jsonc 的占位符）
 ```bash
-npx wrangler kv namespace create mqtv-cache    # → 58a8e7baed324afe9e0f527d5e74b734
-npx wrangler d1 create mqtv                     # → 971f161a-c1d6-4648-b0a8-181b1cfd73f1
+npx wrangler kv namespace create mqtv-cache    # → 输出形如 {binding: CACHE, id: <你的KV id>}，回填 kv_namespaces[0].id
+npx wrangler d1 create mqtv                     # → 输出形如 {database_id: <你的D1 id>}，回填 d1_databases[0].database_id
 npx wrangler d1 migrations apply mqtv --remote  # 建 5 表 + 索引（migrations/0001_init.sql）
 ```
 
